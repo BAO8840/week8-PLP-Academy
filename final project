@@ -1,0 +1,44 @@
+-- PROJECT: OLA Agribusiness Venture Database
+-- CREATED BY: Bello Abdulsalam
+
+-- CREATE DATABASE
+CREATE DATABASE OLA_AgribusinessDB;
+USE OLA_AgribusinessDB;
+
+-- PRODUCTS TABLE (Farm items produced or sold)
+CREATE TABLE Products (
+    ProductID INT AUTO_INCREMENT PRIMARY KEY,
+    ProductName VARCHAR(100) NOT NULL,
+    Category VARCHAR(50) NOT NULL,     -- e.g. Poultry, Livestock, Fishery
+    UnitPrice DECIMAL(10,2) NOT NULL
+);
+
+-- CUSTOMERS TABLE
+CREATE TABLE Customers (
+    CustomerID INT AUTO_INCREMENT PRIMARY KEY,
+    FullName VARCHAR(100) NOT NULL,
+    Phone VARCHAR(20) UNIQUE NOT NULL,
+    Address VARCHAR(150) NOT NULL
+);
+
+-- SALES TABLE (Records each sale transaction)
+CREATE TABLE Sales (
+    SaleID INT AUTO_INCREMENT PRIMARY KEY,
+    CustomerID INT NOT NULL,
+    SaleDate DATE NOT NULL,
+
+    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
+);
+
+-- SALES ITEMS TABLE (Each product sold under a transaction)
+-- MANY-TO-MANY BETWEEN Sales and Products
+CREATE TABLE SaleItems (
+    SaleItemID INT AUTO_INCREMENT PRIMARY KEY,
+    SaleID INT NOT NULL,
+    ProductID INT NOT NULL,
+    Quantity INT NOT NULL,
+    TotalAmount DECIMAL(10,2) NOT NULL,
+
+    FOREIGN KEY (SaleID) REFERENCES Sales(SaleID),
+    FOREIGN KEY (ProductID) REFERENCES Products(ProductID)
+);
